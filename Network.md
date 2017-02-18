@@ -15,8 +15,11 @@ This simple sequential ANN architecture has a number of key advantages over a tr
 ### Methods
 
 <dl>
-<dt> hi</dt>
-<dd> hello there</dd>
-<dt> hi</dt>
-<dd> hello there</dd>
+
+<dt>Network.prototype.toJSON()</dt>
+<dd>Return JSON string representing serialized network. Best results are obtained by pre-training network on ideal kinematics for target machine prior to calling `toJSON()`.</dd>
+
+<dt>Network.fromJSON(json)</dt>
+<dd>Return a new network created by deserializing JSON string.</dd>
+
 </dl>
