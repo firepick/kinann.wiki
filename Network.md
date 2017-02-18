@@ -14,7 +14,9 @@ This simple sequential ANN architecture has a number of key advantages over a tr
 
 ### Methods
 
-<dt> hi
-<dd> hello there
-<dt> hi
-<dd> hello there
+<dl>
+<dt> hi</dt>
+<dd> hello there</dd>
+<dt> hi</dt>
+<dd> hello there</dd>
+</dl>
