@@ -35,7 +35,7 @@ This simple sequential ANN architecture has a number of key advantages over a tr
 <dd>Return output data vector resulting from network activation for given `input` data vector. For activation during training, the `target` data vector must also be provided to enable back-propagation required for ANN learning.</dd>
 
 <dt>Network.train(examples, options?)</dt>
-<dd>Train network using given vector of examples having `input` data vector and corresponding `target` data vector. See [[Training]]</dd>
+<dd>Train network using given vector of examples each having `input` data vector and corresponding `target` data vector. See [[Training]]</dd>
 
 <dt>Network.propagate(learningRate)</dt>
 <dd>Apply weight changes calculated by gradient descent equations for most recent training activation.</dd>
