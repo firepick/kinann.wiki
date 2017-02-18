@@ -17,9 +17,27 @@ This simple sequential ANN architecture has a number of key advantages over a tr
 <dl>
 
 <dt>Network.prototype.toJSON()</dt>
-<dd>Return JSON string representing serialized network. Best results are obtained by pre-training network on ideal kinematics for target machine prior to calling `toJSON()`.</dd>
+<dd>Return JSON string representing serialized network. Best results are obtained by pre-training network on ideal kinematics for target machine prior to calling method.</dd>
 
 <dt>Network.fromJSON(json)</dt>
 <dd>Return a new network created by deserializing JSON string.</dd>
+
+<dt>Network.normalizeInput(examples, options?)</dt>
+<dd>Set input normalization from boundary examples (e.g., two vertices of movement cube volume). Input normalization is critical for pre-training.</dd>
+
+<dt>Network.initialize(weights?, options?)</dt>
+<dd>Initialize network with random weights required for training.</dd>
+
+<dt>Network.compile(exprsIn?, options?)</dt>
+<dd>Compile network into Javascript functions to support activation and training. Input expression vector is symbolic (e.g., ["x0", "x1"]) and will default to appropriate values. </dd>
+
+<dt>Network.activate(input, target?)</dt>
+<dd>Return output data vector resulting from network activation for given `input` data vector. For activation during training, the `target` data vector must also be provided to enable back-propagation required for ANN learning.</dd>
+
+<dt>Network.train(examples, options?)</dt>
+<dd>Train network using given vector of examples having `input` data vector and corresponding `target` data vector. See [[Training]]</dd>
+
+<dt>Network.propagate(learningRate)</dt>
+<dd>Apply weight changes calculated by gradient descent equations for most recent training activation.</dd>
 
 </dl>
