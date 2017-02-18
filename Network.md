@@ -6,8 +6,15 @@ A Kinann network comprises several layers organized as a simple feed-forward pip
 1. **Hidden layer(s):** Although Kinann does support the addition of traditional sigmoid activation hidden layers, it takes a very long time to train sigmoid layers to the high levels of precision required for robots (e.g. 1 part in 10000). Typical Kinann ANNs tend to rely solely on weighted output layers with linear activation.
 1. **Output Layer:** computes the relationship of all preceding inputs to the target outputs.  Since Kinann ANNs are used for error modeling, the number of output will typically be the same as the number of inputs. You could, of course, add more outputs as you require.
 
-This simple sequential ANN architecture has a number of key advantages over the traditional perceptron-based ANN:
+This simple sequential ANN architecture has a number of key advantages over a traditional sigmoid-perceptron ANN:
 
 * **training speed:** a pre-trained Kinann network can be re-trained to adapt to new conditions in well under a second.
 * **small training set:** as few as 12 calibration examples are sufficient to calibrate a kinematic model with linear errors (e.g., 3-axis Cartesian).
 * **precision:** a 3-axis Cartesian Kinann network can model errors with 0.01mm precision over 200mm.
+
+### Methods
+
+<dt> hi
+<dd> hello there
+<dt> hi
+<dd> hello there
