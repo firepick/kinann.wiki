@@ -37,7 +37,7 @@ quadratic networks, networks with custom transforms, etc.
 
 <dt>Factory.prototype.inverseNetwork = function(network, options={}) </dt>
 <dd>
-Create a neural network trained to be the _inverse function_ of the given network.
+Create a neural network trained to be the __inverse function__ of the given network.
 The inverse network implements kinematic error correction.
 </dd>
 
