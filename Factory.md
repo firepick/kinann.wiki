@@ -31,7 +31,7 @@ var factory = new Factory(axes);
 <dd>
 Create a linear neural network pre-trained for the identity transform (i.e., output = input).
 Identity networks are ideal for calibration since they are quickly re-trained to
-correct measured error. You can also customize `createNetwork()` method to create
+correct measured error. You can also customize <code>createNetwork()</code> method to create
 quadratic networks, networks with custom transforms, etc.
 </dd>
 
