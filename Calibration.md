@@ -78,3 +78,8 @@ so that it goes to desired position:
 <pre>
     var myRobotPos = calibratedNet.activate(desiredPos);
 </pre>
+
+### Examples
+
+* [Factory unit tests](https://github.com/firepick/kinann/blob/master/test/Factory.js)
+
