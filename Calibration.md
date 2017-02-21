@@ -81,5 +81,5 @@ so that it goes to desired position:
 
 ### Examples
 
-* [Factory unit tests](https://github.com/firepick/kinann/blob/master/test/Factory.js)
+* [Factory unit tests](https://github.com/firepick/kinann/blob/master/test/Factory.js) provides an example ("Train Kinann network to correct Y-axis skew") of training a correction ANN to correct Y-axis skew
 
