@@ -1,6 +1,6 @@
 ### Using Kinann networks for calibration
 Kinann provides a general solution for the challenge of kinematic calibration.
-With Kinann, you can create and train an artificial neural network ANN that will correct measured errors
+With Kinann, you can create and train an artificial neural network (ANN) that will correct measured errors
 with these simple steps:
 
 1. Identify the input variables that affect positioning
