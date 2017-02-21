@@ -24,7 +24,7 @@ things like backlash:
     var factory = new Kinann.Factory(xyza);
 </pre>
 
-### Train measurement ANN <code>measuredNet</code> 
+### Train measurement ANN to model your robot
 Use the Kinann.Factory from the previous step to 
 inititialize the <code>measuredNet</code> with an identity transform ANN.
 You will train the identity ANN to model your robot by measuring the error
@@ -65,7 +65,7 @@ Train the measurement ANN to model your robot:
 </pre>
 
 
-### Create correction ANN
+### Create and use correction ANN to move your robot
 The correction ANN is simply the inverse of the measured ANN:
 
 <pre>
