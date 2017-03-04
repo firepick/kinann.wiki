@@ -68,9 +68,9 @@ The tanh function is a sigmoid function with a smooth transition from -1 to 1.
 Applying tanh to the position change for each axis gives us the "deadband delta",
 which we can add to the existing deadband value:
 
-<code>
+<pre>
 var posDelta = newPos - oldPos;
 var deadbandNew = tanh(deadbandScale*posDelta);
 deadbandNew = min(0.5,max(deadbandOld+deadbandNew,-0.5));
-</code>
+</pre>
 
