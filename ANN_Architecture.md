@@ -1,7 +1,7 @@
 All Kinann artificial neural networks (ANN) are feedforward neural networks configured for regression (vs. classification):
 
-1. The **input layer** normalizes input values to the interval [-1,1]
-1. The **hidden layer** by default is the identity map, which passes each of its inputs to the corresponding output unmodified. However, the hidden layer can be customized, to perform complex processing. 
+1. The **input layer** normalizes each input value to the interval [-1,1] using linear min/max mapping
+1. The **hidden layer** by default is the identity map, which passes each of its inputs to the corresponding output unmodified. However, you can also customize each neuron in the hidden layer to perform complex processing. 
 1. The **output layer**  weights and sums its inputs from the hidden layer. The output layer is essentially a [general linear model](https://en.wikipedia.org/wiki/General_linear_model).
 
 <a href="https://github.com/firepick/kinann/wiki/images/ANN_Structure.png">
@@ -19,8 +19,17 @@ We want, of course, to correct this error so that our robot works as we expect.
 One approach might be to spend LOTS of money to upgrade our robot so that it has
 beautifully machined titanium parts and exquisitely precise joints.
 However, we are cheap and will resort to software. 
-Specifically, we use Kinann symmetric ANNs to calibrate our robot:
+Specifically, we rely on the symmetry of Kinann ANNs to calibrate our robot:
 
 
-1. Use Kinann to train a neural network N that models our imperfect robot `N([x,y,z]) => [x',y',z']`
-1. Use Kinann to create the inverse neural network <code>N<sup>-1</sup>([x',y',z']) => [x,y,z]</code>`
+1. Train a neural network N that models our imperfect robot <code>N([x,y,z]) => [x',y',z']</code>
+1. Create the inverse neural network <code>N<sup>-1</sup>([x',y',z']) => [x,y,z]</code>
+1. Use the inverse neural network <code>N<sup>-1</sup></code> to calculate the corrected robot coordinates: [x",y",z"]
+
+In fact, the inverse neural network <code>N<sup>-1</sup></code> directly gives us the corrected robot coordinates: 
+
+<code>
+   N<sup>-1</sup>([x,y,z]) => [x",y",z"])
+</code>
+
+
