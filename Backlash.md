@@ -69,8 +69,13 @@ Applying tanh to the position change for each axis gives us the "deadband delta"
 which we can add to the existing deadband value:
 
 <pre>
-var posDelta = newPos - oldPos;
-var deadbandNew = tanh(deadbandScale*posDelta);
+posDelta = newPos - oldPos;
+deadbandNew = tanh(deadbandScale * posDelta);
 deadbandNew = min(0.5,max(deadbandOld+deadbandNew,-0.5));
 </pre>
+
+The deadbandScale is preset to 10 and controls the steepness of the tanh transition
+between -1 and 1. If we had chosen Option A, the deadbandScale would have been
+calculated by our RNN. With Option B, deadbandScale is set manually, but the
+default value should work for most machines.
 
