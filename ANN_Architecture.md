@@ -32,4 +32,31 @@ In fact, the inverse neural network <code>N<sup>-1</sup></code> directly gives u
    N<sup>-1</sup>([x,y,z]) => [x",y",z"])
 </code>
 
+### Input Layer
+The input layer normalizes input values by mapping each input value to the interval [-1,1].
+Since kinematic input variables are typically bounded between design-specific minimum and maximum
+values, it is natural to scale and offset each input value to a normalized value in [-1,1].
+Normalization is critical for ANN training convergence--without it, training often fails.
+
+### Hidden layer
+As shown in the above diagram, the hidden layer is at least as large as the input layer and 
+consists of individually specifiable neurons whose functions are customizable. 
+In particular, each hidden layer neuron function returns a differentiable expression string
+that can be evaluated when the ANN is activated. By default, each hidden layer neuron 
+has the identity function that returns the corresponding input variable:
+
+<code>(eIn,i) => eIn[i]</code>
+
+The default hidden layer can only handle linear errors. But we can upgrade our ANN
+hidden layer to model quadratic errors:
+
+<code>(eIn,i) => "(" + eIn[0] + "^2)" </code>
+<code>(eIn,i) => "(" + eIn[1] + "^2)" </code>
+<code>(eIn,i) => "(" + eIn[2] + "^2)" </code>
+
+The [Kinann Factory] class will automatically extend the hidden layer with quadratic hidden layer neurons
+when you create a network with degree 2:
+
+<code>var ann = factory.createNetwork(examples, {degree:2})</code>
+
 
