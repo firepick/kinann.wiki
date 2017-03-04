@@ -41,8 +41,9 @@ Normalization is critical for ANN training convergence--without it, training oft
 ### Hidden layer
 As shown in the above diagram, the hidden layer is at least as large as the input layer and 
 consists of individually specifiable neurons whose functions are customizable. 
-In particular, each hidden layer neuron function returns a differentiable expression string
-that can be evaluated when the ANN is activated. By default, each hidden layer neuron 
+In particular, each hidden layer neuron function returns an expression string
+that can be differentiated for training and
+evaluated when the ANN is activated. By default, each hidden layer neuron 
 has the identity function that returns the corresponding input variable:
 
 1. <code>(eIn,i) => eIn[i]</code> 
