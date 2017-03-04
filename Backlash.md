@@ -28,13 +28,49 @@ the number of stepper pulses to send, etc. Taken together, these two considerati
 prompt us to choose Option B.
 
 ### DriveFrame
+In principle, we could define the self-relative or intrinsic position of a
+robot by microstep position of each of its stepper motors.
+In practice, for calibration we are more interested in millimeters or
+degrees than microsteps.
 A [Kinann DriveFrame](DriveFrame) is a collection of driven axes, or simply, **drives**, that
 form a reference frame and coordinate system that uniquely specifies the 
-self-relative position of a robot. Although DriveFrame coordinates may 
-coincide with real-word coordinates, a DriveFrame is primarily an internal coordinate 
-system. For example, a DriveFrame position of [1,2,3] will uniquely determine
+intrinsic robot position. 
+Although DriveFrame coordinates may 
+coincide with real-word or extrinsic coordinates, 
+a DriveFrame is primarily an internal coordinate 
+system. 
+In particular, a DriveFrame position of [1,2,3] will uniquely determine
 the position of each drive even if the robot changes shape due to thermal expansion
 or mechanical misalignment. 
-Although DriveFrame coordinates are directly convertible to motor coordinates 
-such as microsteps, DriveFrame coordinates are normally in millimeters or degrees
-and provide the higher level of control abstraction needed for calibration.  
+
+With DriveFrame coordinates in hand, we can define calibration as the process
+of computing a two-way mapping (bijection)
+between intrinsic DriveFrame coordinates and extrinsic real world coordinates.
+For a 3-axis Cartesian robot, our DriveFrame state coordinates are:
+
+1. x-drive position 
+1. y-drive position
+1. z-drive position
+
+For a 3-axis Cartesian robot with backlash, we can easily incorporate deadband
+state into the DriveFrame state coordinates:
+
+1. x-drive position 
+1. y-drive position 
+1. z-drive position
+1. x-drive deadband position [-0.5,0.5]
+1. y-drive deadband position [-0.5,0.5]
+1. z-drive deadband position [-0.5,0.5]
+
+Notice that deadband position has a range of 1 and a mean of 0. This allows
+us to use the hyperbolic tangent (tanh) to model deadband kinematics.
+The tanh function is a sigmoid function with a smooth transition from -1 to 1.
+Applying tanh to the position change for each axis gives us the "deadband delta",
+which we can add to the existing deadband value:
+
+<code>
+var posDelta = newPos - oldPos;
+var deadbandNew = tanh(deadbandScale*posDelta);
+deadbandNew = min(0.5,max(deadbandOld+deadbandNew,-0.5));
+</code>
+
