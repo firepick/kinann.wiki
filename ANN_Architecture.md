@@ -45,12 +45,13 @@ In particular, each hidden layer neuron function returns a differentiable expres
 that can be evaluated when the ANN is activated. By default, each hidden layer neuron 
 has the identity function that returns the corresponding input variable:
 
-1. <code>(eIn,i) => eIn[i]</code>
+1. <code>(eIn,i) => eIn[i]</code> 
 1. <code>(eIn,i) => eIn[i]</code>
 1. <code>(eIn,i) => eIn[i]</code>
 
 The default hidden layer can only handle linear errors. But we can upgrade our ANN
-hidden layer to model quadratic errors:
+hidden layer to model quadratic errors. Notice that we have full access to all input variables,
+which lets us write the functions for our new hidden layer neurons:
 
 1. <code>(eIn,i) => eIn[i]</code>
 1. <code>(eIn,i) => eIn[i]</code>
@@ -59,9 +60,12 @@ hidden layer to model quadratic errors:
 1. <code>(eIn,i) => "(" + eIn[1] + "^2)" </code>
 1. <code>(eIn,i) => "(" + eIn[2] + "^2)" </code>
 
-The [Kinann Factory] class will automatically extend the hidden layer with quadratic hidden layer neurons
+The [Kinann Factory](Factory) class will automatically extend the hidden layer with quadratic hidden layer neurons
 when you create a network with degree 2:
 
 <code>var ann = factory.createNetwork(examples, {degree:2})</code>
 
+### Output layer
+The output layer is linear and not customizable. 
+It computes the activation function for the network.
 
