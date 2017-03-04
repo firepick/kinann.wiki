@@ -44,7 +44,7 @@ consists of individually specifiable neurons whose functions are customizable.
 In particular, each hidden layer neuron function returns an expression string
 that can be differentiated for training and
 evaluated when the ANN is activated. By default, each hidden layer neuron 
-has the identity function that returns the corresponding input variable:
+has the identity function that returns the corresponding input expression:
 
 1. <code>(eIn,i) => eIn[i]</code> 
 1. <code>(eIn,i) => eIn[i]</code>
