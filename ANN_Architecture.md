@@ -17,8 +17,8 @@ Our robot won't be perfect (they never are), which means that when we move the
 robot to (x,y,z), it will be somewhere close to but not exactly where we want it to be: (x',y',z').
 We want, of course, to correct this error so that our robot works as we expect.
 One approach might be to spend LOTS of money to upgrade our robot so that it has
-beautifully machined titanium parts and exquisitely precise joints.
-However, we are cheap and will resort to software. 
+beautifully machined titanium parts and exquisitely precise diamond bearing joints.
+However, we are cheap and will just use software to do the same thing.  
 Specifically, we rely on the symmetry of Kinann ANNs to calibrate our robot:
 
 
