@@ -1,4 +1,26 @@
-All Kinann artificial neural networks (ANN) are feedforward neural networks with the following structure: 
+All Kinann artificial neural networks (ANN) are feedforward neural networks configured for regression (vs. classification):
+
+1. The **input layer** normalizes input values to the interval [-1,1]
+1. The **hidden layer** by default is the identity map, which passes each of its inputs to the corresponding output unmodified. However, the hidden layer can be customized, to perform complex processing. 
+1. The **output layer**  weights and sums its inputs from the hidden layer. The output layer is essentially a [general linear model](https://en.wikipedia.org/wiki/General_linear_model).
 
 <a href="https://github.com/firepick/kinann/wiki/images/ANN_Structure.png">
-    <img src="https://github.com/firepick/kinann/wiki/images/ANN_Structure.png" height=200px></a>
+    <img src="https://github.com/firepick/kinann/wiki/images/ANN_Structure.png" height=300px></a>
+
+### Symmetry
+Kinann ANNs have the same number of inputs as outputs. 
+Indeed, each input is paired with a corresponding output with which it is strongly correlated.
+This symmetry lets us create the inverse for every ANN quite easily.
+
+To see how this works, let's consider a Cartesian robot with three axes: x, y, and z.
+Our robot won't be perfect (they never are), which means that when we move the
+robot to (x,y,z), it will be somewhere close to but not exactly where we want it to be: (x',y',z').
+We want, of course, to correct this error so that our robot works as we expect.
+One approach might be to spend LOTS of money to upgrade our robot so that it has
+beautifully machined titanium parts and exquisitely precise joints.
+However, we are cheap and will resort to software. 
+Specifically, we use Kinann symmetric ANNs to calibrate our robot:
+
+
+1. Use Kinann to train a neural network N that models our imperfect robot `N([x,y,z]) => [x',y',z']`
+1. Use Kinann to create the inverse neural network <code>N<sup>-1</sup>([x',y',z']) => [x,y,z]</code>`
