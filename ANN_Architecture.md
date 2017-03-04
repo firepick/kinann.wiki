@@ -51,7 +51,8 @@ has the identity function that returns the corresponding input expression:
 1. <code>(eIn,i) => eIn[i]</code>
 
 The default hidden layer implements linear modeling. But we can upgrade our ANN
-hidden layer for non-linear models, for example, models for quadratic errors. Notice that we have full access to all input variables,
+hidden layer for non-linear models, for example, models for quadratic errors. 
+Notice that we have full access to all input variables,
 which lets us write the functions for our new hidden layer neurons:
 
 1. <code>(eIn,i) => eIn[i]</code>
@@ -61,7 +62,10 @@ which lets us write the functions for our new hidden layer neurons:
 1. <code>(eIn,i) => "(" + eIn[1] + "^2)" </code>
 1. <code>(eIn,i) => "(" + eIn[2] + "^2)" </code>
 
-The [Kinann Factory](Factory) class will automatically extend the hidden layer with quadratic hidden layer neurons
+Although you can specify the hidden layer neuron function map via the `fmap` option of `createNetwork`,
+you will rarely need to do so.
+For example, the [Kinann Factory](Factory) class will automatically 
+extend the hidden layer with quadratic hidden layer neurons
 when you create a network with degree 2:
 
 <code>var ann = factory.createNetwork(examples, {degree:2})</code>
