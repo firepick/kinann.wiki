@@ -50,8 +50,8 @@ has the identity function that returns the corresponding input expression:
 1. <code>(eIn,i) => eIn[i]</code>
 1. <code>(eIn,i) => eIn[i]</code>
 
-The default hidden layer can only handle linear errors. But we can upgrade our ANN
-hidden layer to model quadratic errors. Notice that we have full access to all input variables,
+The default hidden layer implements linear modeling. But we can upgrade our ANN
+hidden layer for non-linear models, for example, models for quadratic errors. Notice that we have full access to all input variables,
 which lets us write the functions for our new hidden layer neurons:
 
 1. <code>(eIn,i) => eIn[i]</code>
