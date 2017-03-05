@@ -13,7 +13,7 @@ Once in the deadband, there will be no movement until the cumulative position ta
 the motion axis out of the deadband. 
 
 Kinann handles backlash within the [[DriveFrame]] class, which automatically
-creates ANNs to to model backlash error as well as corrections. All you have to
+creates KNNs to to model backlash error as well as corrections. All you have to
 do is provide calibration examples for training.
 
 <pre>

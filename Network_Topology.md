@@ -8,7 +8,7 @@ All Kinann neural networks (KNN) are feedforward neural networks configured for 
     <img src="https://github.com/firepick/kinann/wiki/images/ANN_Structure.png" height=300px></a>
 
 ### Symmetry
-Kinann ANNs have the same number of inputs as outputs. 
+KNNs have the same number of inputs as outputs. 
 Indeed, each input is paired with a corresponding output with which it is strongly correlated.
 This symmetry lets us create the inverse for every KNN quite easily.
 
@@ -19,7 +19,7 @@ We want, of course, to correct this error so that our robot works as we expect.
 One approach might be to spend LOTS of money to upgrade our robot so that it has
 beautifully machined titanium parts and exquisitely precise diamond bearing joints.
 However, we are cheap and will just use software to do the same thing.  
-Specifically, we rely on the symmetry of Kinann ANNs to calibrate our robot:
+Specifically, we rely on the symmetry of KNNs to calibrate our robot:
 
 
 1. Train a neural network N that models our imperfect robot <code>N([x,y,z]) => [x',y',z']</code>

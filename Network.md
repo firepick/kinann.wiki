@@ -3,8 +3,8 @@ A Kinann neural network (KNN) comprises several layers organized as a simple fee
 
 1. **Input Layer:** specifies number of inputs as well as input normalization. E.g., the KNN for a simple 3-axis Cartesian robot would have 3 inputs each normalized to [-1,1].
 1. **MapLayer (optional):**  introduces polynomial inputs as required. E.g., a MapLayer can introduce x^2, y^2 and z^2 inputs for the remainder of the network.
-1. **Hidden layer(s):** Although Kinann does support the addition of traditional sigmoid activation hidden layers, it takes a very long time to train sigmoid layers to the high levels of precision required for robots (e.g. 1 part in 10000). Typical Kinann ANNs tend to rely solely on weighted output layers with linear activation.
-1. **Output Layer:** computes the relationship of all preceding inputs to the target outputs.  Since Kinann ANNs are used for error modeling, the number of output will typically be the same as the number of inputs. You could, of course, add more outputs as you require.
+1. **Hidden layer(s):** Although Kinann does support the addition of traditional sigmoid activation hidden layers, it takes a very long time to train sigmoid layers to the high levels of precision required for robots (e.g. 1 part in 10000). Typical KNNs tend to rely solely on weighted output layers with linear activation.
+1. **Output Layer:** computes the relationship of all preceding inputs to the target outputs.  Since KNNs are used for error modeling, the number of output will typically be the same as the number of inputs. You could, of course, add more outputs as you require.
 
 This simple sequential KNN architecture has a number of key advantages over a traditional sigmoid-perceptron neural network:
 
