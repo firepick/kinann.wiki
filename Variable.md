@@ -2,12 +2,12 @@ The `Variable` class defines random variables for use as [DriveFrame] drive axes
 
 ### Examples
 
-Create a [DriveFrame] input Variable with uniform distribution for an x-drive that can move between 0 and 200 millimeters:
+Create a [[DriveFrame]] input Variable with uniform distribution for an x-drive that can move between 0 and 200 millimeters:
 
 * `var xDrive = new Variable([0,200],Variable.UNIFORM);`
 * `var xDrive = new Variable([0,200]);`
 
-Create a [DriveFrame] input  Variable with uniform distribution for ambient temperature that can vary between 50 and 110) degrees:
+Create a [[DriveFrame]] input  Variable with uniform distribution for ambient temperature that can vary between 50 and 110) degrees:
 
 * `var ambient = new Variable([50,110],Variable.UNIFORM);`
 * `var ambient = new Variable([50,110]);`
