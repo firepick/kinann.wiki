@@ -10,22 +10,36 @@ won't give us what we need on its own.
 Backlash movement is characterized by a **deadband** where position does not change
 in response to command input. The deadband is entered when movement is reversed (see above diagram).
 Once in the deadband, there will be no movement until the cumulative position takes
-the motion axis out of the deadband. To model and control backlash, we need to 
-model the deadband. Let's consider some options.
+the motion axis out of the deadband. 
 
-**Option A: Use a Recurrent Neural Network (RNN).** A RNN can handle temporal sequences since a portion of the
-output is fed back in as input. RNNs are also more complicated than simple feed-forward neural networks.
+Kinann handles backlash within the [[DriveFrame]] class, which automatically
+creates ANNs to to model backlash error as well as corrections. All you have to
+do is provide calibration examples for training.
 
-**Option B: Track deadband state with a non-linear external kinematic model.** An external kinematic model 
-can track and provide non-linear input to a standard KNN. The downside of this approach is that we
-won't be able to train the external kinematic model automatically while training our KNN.
+<pre>
+var frame = new DriveFrame(drives);
+var trainExamples = frame.calibrationExamples(80);
+...update trainingExample targets with actual positions...
+frame.calibrate(trainExamples);
+</pre>
 
-General neural networks tend to be rather compute intensive and perform best on system with built-to-purpose 
-ANN hardware accelaration. In contrast, KNNs are tiny and nimble--a KNN is trainable on everyday computers.
-This is important when considering our options, because Option A is more compute intensive that Option B.
-In addition, we will need an external kinematic model anyhow to handle things such as calculating
-the number of stepper pulses to send, etc. Taken together, these two considerations
-prompt us to choose Option B.
+Let's look at how a calibrated [[DriveFrame]] behaves.
+Consider a 3-axis Cartesian robot with 1mm backlash on the X and Y axes.
+To test backlash response, we'll position the calibrated [[DriveFrame]] as follows:
+
+1. Start at position (9,9,9)
+1. Advance in 0.1mm increments to (10,10,10)
+1. Reverse direction of Y and Z axes
+1. Continue moving in 0.1mm increments until X=10
+
+This simple test will reveal several things:
+
+* The X-axis has backlash, but we never entern the deadband since we never reverse the X-axis during the test (blue line).
+* The Z-axis has no backlash, which means there is no deadband and the Z-axis reverses sharply and cleanly at position 10 (green line)
+* The Y-axis has backlash and enters the deadband at position 10. Notice that the [[DriveFrame]] correction transitions smoothly through the deadband as the backlash accumulates and we exit the deadband once the backlash reaches 1mm (red line)
+
+<a href="https://github.com/firepick/kinann/wiki/images/DeadbandTransition.png">
+    <img src="https://github.com/firepick/kinann/wiki/images/DeadbandTransition.png" height=300px></a>
 
 ### DriveFrame
 A [[DriveFrame]] is a collection of drive [Variables](Variable)
