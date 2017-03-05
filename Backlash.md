@@ -40,3 +40,15 @@ This simple test will reveal several things:
 
 <a href="https://github.com/firepick/kinann/wiki/images/DeadbandTransition.png">
     <img src="https://github.com/firepick/kinann/wiki/images/DeadbandTransition.png" weight=700px></a>
+
+### deadbandScale
+In the example from the previous section, you may have noticed that the backlash response of a calibrated [[DriveFrame]] isn't perfect.
+In particular, the deadband transition of 1mm happens over 0.3mm, which is impossible.
+In other words, you can calibrate a [[DriveFrame]] to handle backlash, but it may not hehave exactly
+like your robot within the deadband region. You have two options:
+
+* **Stay out of the deadband.** Avoid tiny path reversals in you application. For a solderpaste robot this would entail not pasting dots closer than the backlash distance. Since Cartesian backlash typicallly is sub-millimeter, this option is simple and effective.
+* **Tune the deadband.** The [[DriveFrame]] **deadbandScale** option controls the speed of the deadband transition. By default, it is set to 3.  Increase the deadbandScale to shrink the deadband transition. Decrease the deadbandScale to increase the deadband transition.
+
+Depending on need, future Kinann releases may handle deadband scaling automatically. 
+Currently, you can accept the default deadbandScale or adjust it manually.
