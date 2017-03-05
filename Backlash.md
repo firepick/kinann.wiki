@@ -28,7 +28,7 @@ the number of stepper pulses to send, etc. Taken together, these two considerati
 prompt us to choose Option B.
 
 ### DriveFrame
-A [Kinann DriveFrame](DriveFrame) is a collection of drive [Variables](Variable)
+A [[DriveFrame]] is a collection of drive [Variables](Variable)
 that together define the intrinsic position **state** of a robot.
 For a 3-axis robot, we might have the following state variables:
 
