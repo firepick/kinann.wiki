@@ -1,4 +1,4 @@
-The `Variable` class defines random variables for use as [DriveFrame] drive axes.
+The `Variable` class defines random variables for use as [[DriveFrame]] drive axes.
 
 ### Examples
 
