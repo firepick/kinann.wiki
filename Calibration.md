@@ -1,6 +1,6 @@
 ### Using Kinann networks for calibration
 Kinann provides a general solution for the challenge of kinematic calibration.
-With Kinann, you can create and train an artificial neural network (ANN) that will correct measured errors
+You can create and train a Kinann neural network (KNN) that will correct measured errors
 with these simple steps:
 
 1. Identify the input variables that affect positioning
@@ -24,10 +24,10 @@ things like backlash:
     var factory = new Kinann.Factory(xyza);
 </pre>
 
-### Train measurement ANN to model your robot
+### Train measurement KNN to model your robot
 Use the Kinann.Factory from the previous step to 
-inititialize the <code>measuredNet</code> with an identity transform ANN.
-You will train the identity ANN to model your robot by measuring the error
+inititialize the <code>measuredNet</code> with an identity transform KNN.
+You will train the identity KNN to model your robot by measuring the error
 for each of a set of provided training examples:
 
 <pre>
@@ -58,15 +58,15 @@ measuredNet = [...{
 }...]
 </pre>
 
-Train the measurement ANN to model your robot:
+Train the measurement KNN to model your robot:
 
 <pre>
     measuredNet.train(trainingExamples);
 </pre>
 
 
-### Create and use correction ANN to move your robot
-The correction ANN is simply the inverse of the measured ANN:
+### Create and use correction KNN to move your robot
+The correction KNN is simply the inverse of the measured KNN:
 
 <pre>
     var calibratedNet = factory.inverseNetwork(measuredNet);
@@ -81,5 +81,5 @@ so that it goes to desired position:
 
 ### Examples
 
-* [Factory unit tests](https://github.com/firepick/kinann/blob/master/test/Factory.js) provides an example ("Train Kinann network to correct Y-axis skew") of training a correction ANN to correct Y-axis skew
+* [Factory unit tests](https://github.com/firepick/kinann/blob/master/test/Factory.js) provides an example ("Train Kinann network to correct Y-axis skew") of training a correction KNN to correct Y-axis skew
 

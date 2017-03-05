@@ -1,4 +1,4 @@
-All Kinann artificial neural networks (ANN) are feedforward neural networks configured for regression (vs. classification):
+All Kinann neural networks (KNN) are feedforward neural networks configured for regression (vs. classification):
 
 1. The **input layer** normalizes each input value to the interval [-1,1] using linear min/max mapping
 1. The **hidden layer** by default is the identity map, which passes each of its inputs to the corresponding output unmodified. However, you can also customize each neuron in the hidden layer to perform complex processing. 
@@ -10,7 +10,7 @@ All Kinann artificial neural networks (ANN) are feedforward neural networks conf
 ### Symmetry
 Kinann ANNs have the same number of inputs as outputs. 
 Indeed, each input is paired with a corresponding output with which it is strongly correlated.
-This symmetry lets us create the inverse for every ANN quite easily.
+This symmetry lets us create the inverse for every KNN quite easily.
 
 To see how this works, let's consider a Cartesian robot with three axes: x, y, and z.
 Our robot won't be perfect (they never are), which means that when we move the
@@ -36,21 +36,21 @@ In fact, the inverse neural network <code>N<sup>-1</sup></code> directly gives u
 The input layer normalizes input values by mapping each input value to the interval [-1,1].
 Since kinematic input variables are typically bounded between design-specific minimum and maximum
 values, it is natural to scale and offset each input value to a normalized value in [-1,1].
-Normalization is critical for ANN training convergence--without it, training often fails.
+Normalization is critical for KNN training convergence--without it, training often fails.
 
 ### Hidden layer
 As shown in the above diagram, the hidden layer is at least as large as the input layer and 
 consists of individually specifiable neurons whose functions are customizable. 
 In particular, each hidden layer neuron function returns an expression string
 that can be differentiated for training and
-evaluated when the ANN is activated. By default, each hidden layer neuron 
+evaluated when the KNN is activated. By default, each hidden layer neuron 
 has the identity function that returns the corresponding input expression:
 
 1. <code>(eIn,i) => eIn[i]</code> 
 1. <code>(eIn,i) => eIn[i]</code>
 1. <code>(eIn,i) => eIn[i]</code>
 
-The default hidden layer implements linear modeling. But we can upgrade our ANN
+The default hidden layer implements linear modeling. But we can upgrade our KNN
 hidden layer for non-linear models, for example, models for quadratic errors. 
 Notice that we have full access to all input variables,
 which lets us write the functions for our new hidden layer neurons:
@@ -68,7 +68,7 @@ For example, the [Kinann Factory](Factory) class will automatically
 extend the hidden layer with quadratic hidden layer neurons
 when you create a network with degree 2:
 
-<code>var ann = factory.createNetwork(examples, {degree:2})</code>
+<code>var knn = factory.createNetwork(examples, {degree:2})</code>
 
 ### Output layer
 The output layer is linear and not customizable. 

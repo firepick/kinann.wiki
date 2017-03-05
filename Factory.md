@@ -43,7 +43,7 @@ The inverse network implements kinematic error correction.
 
 <dt>Factory.prototype.createExamples = function(options={}) </dt>
 <dd>
-Create ANN training examples. By default, <code>createExamples()</code> will
+Create KNN training examples. By default, <code>createExamples()</code> will
 create training examples for a linear network that models the identity transform. 
 You can also create examples for custom transforms and polynomial neural networks.
 Note that higher order polynomials do require more examples, which complicates
