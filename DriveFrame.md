@@ -1,3 +1,35 @@
+A [[DriveFrame]] is a collection of drive [Variables](Variable)
+that together define the intrinsic position **state** of a robot.
+For a 3-axis robot, we might have the following state variables:
+
+* state[0]: x-drive position in millimeters
+* state[1]: y-drive position in millimeters
+* state[2]: z-drive position in millimeters
+
+DriveFrame state is independent of robot geometry,
+but together they determine extrinsic or "real world" position.
+For example, knowing that a 3-axis robot is in DriveFrame state [10,20,30]
+only helps us if we know the robot's current geometry.
+Calibration gives us the relationship between intrinsic DriveFrame state
+and extrinsic robot position.
+
+Since backlash is intrinsic to each drive, we incorporate it into
+the DriveFrame state as **deadband position**:
+
+1. x-drive position in millimeters
+1. y-drive position in millimeters
+1. z-drive positionin millimeters
+1. x-drive deadband position [-0.5,0.5]
+1. y-drive deadband position [-0.5,0.5]
+1. z-drive deadband position [-0.5,0.5]
+
+DriveFrame automatically calculates deadband position using
+hyperbolic tangent (tanh) function,
+which has an abrupt but smooth transition from -1 to 1:
+
+<a href="https://github.com/firepick/kinann/wiki/images/tanh_10x.png">
+    <img src="https://github.com/firepick/kinann/wiki/images/tanh_10x.png" height=300px></a>
+
 
 ### Examples
 
