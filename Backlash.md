@@ -39,7 +39,7 @@ This simple test will reveal several things:
 * The Y-axis has backlash and enters the deadband at position 10. Notice that the [[DriveFrame]] correction transitions smoothly through the deadband as the backlash accumulates and we exit the deadband once the backlash reaches 1mm (red line)
 
 <a href="https://github.com/firepick/kinann/wiki/images/DeadbandTransition.png">
-    <img src="https://github.com/firepick/kinann/wiki/images/DeadbandTransition.png" width=500px></a>
+    <img src="https://github.com/firepick/kinann/wiki/images/DeadbandTransition.png" height=700px></a>
 
 ### DriveFrame
 A [[DriveFrame]] is a collection of drive [Variables](Variable)
