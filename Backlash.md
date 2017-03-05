@@ -28,54 +28,35 @@ the number of stepper pulses to send, etc. Taken together, these two considerati
 prompt us to choose Option B.
 
 ### DriveFrame
-In principle, we could define the self-relative or intrinsic position of a
-robot by microstep position of each of its stepper motors.
-In practice, for calibration we are more interested in millimeters or
-degrees than microsteps.
-A [Kinann DriveFrame](DriveFrame) is a collection of driven axes, or simply, **drives**, that
-form a reference frame and coordinate system that uniquely specifies the 
-intrinsic robot position. 
-Although DriveFrame coordinates may 
-coincide with real-word or extrinsic coordinates, 
-a DriveFrame is primarily an internal coordinate 
-system. 
-In particular, a DriveFrame position of [1,2,3] will uniquely determine
-the position of each drive even if the robot changes shape due to thermal expansion
-or mechanical misalignment. 
+A [Kinann DriveFrame](DriveFrame) is a collection of driven axes, or simply, **drives**. 
+that together define the intrinsic position of a robot, which is maintained
+as the DriveFrame **state** property:
 
-With DriveFrame coordinates in hand, we can define calibration as the process
-of computing a two-way mapping (bijection)
-between intrinsic DriveFrame coordinates and extrinsic real world coordinates.
-For a 3-axis Cartesian robot, our DriveFrame state coordinates are:
+* state[0]: x-drive position in millimeters
+* state[1]: y-drive position in millimeters
+* state[2]: z-drive position in millimeters
 
-1. x-drive position 
-1. y-drive position
-1. z-drive position
+DriveFrame state is independent of robot geometry,
+but together they determine extrinsic or "real world" position.
+For example, knowing that a 3-axis robot is in DriveFrame state [10,20,30]
+only helps us if we know the robot's current geometry.
+Calibration gives us the relationship between intrinsic DriveFrame state
+and extrinsic robot position.
 
-For a 3-axis Cartesian robot with backlash, we can easily incorporate deadband
-state into the DriveFrame state coordinates:
+Since backlash is intrinsic to each drive, we incorporate it into
+the DriveFrame state as **deadband position**:
 
-1. x-drive position 
-1. y-drive position 
-1. z-drive position
+1. x-drive position in millimeters
+1. y-drive position in millimeters
+1. z-drive positionin millimeters
 1. x-drive deadband position [-0.5,0.5]
 1. y-drive deadband position [-0.5,0.5]
 1. z-drive deadband position [-0.5,0.5]
 
-Notice that deadband position has a range of 1 and a mean of 0. This allows
-us to use the hyperbolic tangent (tanh) to model deadband kinematics.
-The tanh function is a sigmoid function with a smooth transition from -1 to 1.
-Applying tanh to the position change for each axis gives us the "deadband delta",
-which we can add to the existing deadband value:
+DriveFrame automatically calculates deadband position using
+hyperbolic tangent (tanh) function,
+which has an abrupt but smooth transition from -1 to 1:
 
-<pre>
-posDelta = newPos - oldPos;
-deadbandNew = tanh(deadbandScale * posDelta);
-deadbandNew = min(0.5,max(deadbandOld+deadbandNew,-0.5));
-</pre>
-
-The deadbandScale is preset to 10 and controls the steepness of the tanh transition
-between -1 and 1. If we had chosen Option A, the deadbandScale would have been
-calculated by our RNN. With Option B, deadbandScale is set manually, but the
-default value should work for most machines.
+<a href="https://github.com/firepick/kinann/wiki/images/tanh_10x.png">
+    <img src="https://github.com/firepick/kinann/wiki/images/tanh_10x.png" height=300px></a>
 
