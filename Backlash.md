@@ -24,7 +24,7 @@ frame.calibrate(trainExamples);
 </pre>
 
 Let's look at how a calibrated [[DriveFrame]] behaves.
-Consider a 3-axis Cartesian robot with 1mm backlash on the X and Y axes.
+Consider a 3-axis Cartesian robot with 1mm backlash on the X and Y axes but no backlash on the Z-axis.
 To test backlash response, we'll position the calibrated [[DriveFrame]] as follows:
 
 1. Start at position (9,9,9)
