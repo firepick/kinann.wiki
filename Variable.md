@@ -2,11 +2,10 @@ The `Variable` class defines random variables for use as [DriveFrame] drive axes
 
 ### Examples
 
-Create a Variable for the x-drive, which can move between 0 and 200 millimeters:
-<pre>
-    var xDrive = new Variable([0,200],Variable.UNIFORM);
-    var xDrive = new Variable([0,200]);
-</pre>
+Create a Variable for an x-drive that can move between 0 and 200 millimeters:
+
+* `var xDrive = new Variable([0,200],Variable.UNIFORM);`
+* `var xDrive = new Variable([0,200]);`
 
 ### Properties
 
