@@ -43,7 +43,7 @@ This simple test will reveal several things:
 
 ### deadbandScale
 In the example from the previous section, you may have noticed that the backlash response of a calibrated [[DriveFrame]] isn't perfect.
-In particular, the deadband transition of 1mm happens over 0.3mm, which is impossible.
+In particular, the deadband transition of 1mm happens over ~0.4mm, which is impossible.
 In other words, you can calibrate a [[DriveFrame]] to handle backlash, but it may not hehave exactly
 like your robot within the deadband region. You have two options:
 
