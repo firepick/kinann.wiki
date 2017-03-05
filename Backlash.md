@@ -49,7 +49,7 @@ like your robot within the deadband region. You have several options:
 
 * **Stay out of the deadband.** Avoid tiny path reversals in you application. For a solderpaste robot this would entail not pasting dots closer than the backlash distance. Since Cartesian backlash typicallly is sub-millimeter, this option is simple and effective.
 * **Tune the deadband.** The [[DriveFrame]] **deadbandScale** option controls the speed of the deadband transition. By default, it is set to 3.  Increase the deadbandScale to shrink the deadband transition. Decrease the deadbandScale to increase the deadband transition.
-* **Accept the default deadband** the default deadband is tuned for a deadband of 0.4mm, which is typical for Cartesian belt drives.
+* **Accept the default deadband** which is tuned for a deadband of 0.4mm, which is typical for Cartesian belt drives.
 
 Depending on need, future Kinann releases may handle deadband scaling automatically. 
 Currently, you can accept the default deadbandScale or adjust it manually.
