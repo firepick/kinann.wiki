@@ -34,7 +34,7 @@ To test backlash response, we'll position the calibrated [[DriveFrame]] as follo
 
 This simple test will reveal several things:
 
-* The X-axis has backlash, but we never entern the deadband since we never reverse the X-axis during the test (blue line).
+* The X-axis has backlash, but we never enter the deadband since we never reverse the X-axis during the test (blue line).
 * The Z-axis has no backlash, which means there is no deadband and the Z-axis reverses sharply and cleanly at position 10 (green line)
 * The Y-axis has backlash and enters the deadband at position 10. Notice that the [[DriveFrame]] correction transitions smoothly through the deadband as the backlash accumulates and we exit the deadband once the backlash reaches 1mm (red line)
 
