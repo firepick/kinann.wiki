@@ -28,7 +28,7 @@ represent robot state.
 Using drive coordinates as a reference frame for robot state 
 makes a [[DriveFrame]] "self-centered" by design. 
 Oddly, this is good, because self-centered kinematics are robust and unambiguous--you
-can tell your robot to position itself at [10,20,30] and it will. Always.
+can tell your robot to position itself at [10,20,30] and it will. Always. But...
 
 Of course, if robot state is based on self-centered kinematics,
 it is also decoupled from application reality.
