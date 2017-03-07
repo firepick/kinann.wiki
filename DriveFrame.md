@@ -35,7 +35,7 @@ it is also decoupled from application reality.
 In particular, this means that an untrained Kinann robot 
 is lost and useless until it is calibrated.
 For calibration, the application simply invokes the `calibrate()` method 
-to iterate over training examples that map a intrinsic "self-centered" positions
+to iterate over training examples that map intrinsic "self-centered" positions
 to their corresponding extrinsic "real-world" positions.
 Once calibrated, a [[DriveFrame]]
 controlled robot responds with application ideal kinematics.
