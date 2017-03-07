@@ -1,3 +1,38 @@
+### Self-centered Kinematics
+The traditional way to build a robot is to start with an ideal kinematic
+model (i.e., Cartesian, rotary delta, SCARA, etc.) and then build 
+physical robots to match that ideal kinematic model. This approach requires exquisite
+care in engineering and manufacturing design. All that care costs a lot up front,
+but is repaid abundantantly in product volume. However, this industrial approach
+makes little sense for DIY robots assembled on a whim. 
+
+DIY robots are never ideal. They are made out of plastic parts that grow
+and shrink during the day or when it rains. Their axes are never exactly
+at right angles. Their drive belts stretch (and their operators ignore that).
+Parts come loose and even drop off (and their operators ignore that). DIY
+robots are all cranky, temperamental individuals: no two are exactly the same.
+
+Kinann is designed for robots with personality. In fact, Kinann totally
+ignores ideal kinematics and focuses instead on modeling robot kinematic invariants.
+All DIY robots rely on the same invariants: the position of each drive with
+respect to its homing origin. Kinann makes no assumption about how drives
+are positioned with respect to each other. But you can train a Kinann
+neural network (KNN) to behave like an ideal robot--even if its arms are
+at 60 degrees to each other when they should be at 90.
+
+Kinann models robot-centric kinematics with
+the [[DriveFrame]] class. The [[DriveFrame]] class relies on 
+a non-orthogonal reference frame of drive-based coordinates to 
+represent robot state. This intrinsic robot state
+is initially decoupled from application reality
+and is unambiguously "self-centered". A Kinann robot is therefore
+useless until it is calibrated.
+
+The `calibrate()` method trains its [[DriveFrame]] to match ideal
+kinematics as defined by the application. Once calibrated, a [[DriveFrame]]
+controlled robot responds with ideal kinematics.
+
+### DriveFrame
 A [[DriveFrame]] is a collection of drive [Variables](Variable)
 that together define the intrinsic position **state** of a robot.
 For a 3-axis robot, we might have the following state variables:
