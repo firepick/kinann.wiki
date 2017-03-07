@@ -35,8 +35,8 @@ it is also decoupled from application reality.
 In particular, this means that an untrained Kinann robot 
 is lost and useless until it is calibrated.
 The application needs to invoke the `calibrate()` method,
-to trains a [[DriveFrame]]. 
-kinematics as defined by the application. Once calibrated, a [[DriveFrame]]
+to trains a [[DriveFrame]] with application provided examples. 
+Once calibrated, a [[DriveFrame]]
 controlled robot responds with application ideal kinematics.
 
 ### DriveFrame
