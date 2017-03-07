@@ -32,7 +32,8 @@ can tell your robot to position itself at [10,20,30] and it will. Always. But...
 
 Of course, if robot state is based on self-centered kinematics,
 it is also decoupled from application reality.
-A untrained Kinann robot is therefore useless until it is calibrated.
+In particular, this means that an untrained Kinann robot 
+is lost and useless until it is calibrated.
 The `calibrate()` method trains its [[DriveFrame]] to match ideal
 kinematics as defined by the application. Once calibrated, a [[DriveFrame]]
 controlled robot responds with ideal kinematics.
