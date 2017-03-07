@@ -24,11 +24,15 @@ at 60 degrees to each other when they should be at 90.
 Kinann models robot-centric kinematics with
 the [[DriveFrame]] class. The [[DriveFrame]] class relies on 
 a non-orthogonal reference frame of drive-based coordinates to 
-represent robot state. This intrinsic robot state
-is initially decoupled from application reality
-and is unambiguously "self-centered". A Kinann robot is therefore
-useless until it is calibrated.
+represent robot state. 
+Using drive coordinates as a reference frame for robot state 
+makes a [[DriveFrame]] "self-centered" by design. 
+Oddly, this is good, because self-centered kinematics are robust and unambiguous--you
+can tell your robot to position itself at [10,20,30] and it will. Always.
 
+Of course, if robot state is based on self-centered kinematics,
+it is also decoupled from application reality.
+A untrined Kinann robot is therefore useless until it is calibrated.
 The `calibrate()` method trains its [[DriveFrame]] to match ideal
 kinematics as defined by the application. Once calibrated, a [[DriveFrame]]
 controlled robot responds with ideal kinematics.
