@@ -3,7 +3,7 @@ The traditional way to build a robot is to start with an ideal kinematic
 model (i.e., Cartesian, rotary delta, SCARA, etc.) and then build 
 physical robots to match that ideal kinematic model. This approach requires exquisite
 care in engineering and manufacturing design. All that care costs a lot up front,
-but is repaid abundantantly in product volume. However, this approach
+but is repaid abundantantly in product volume. But, however successful this approach
 may be for industry, it
 makes little sense for DIY robots assembled on a whim. 
 
