@@ -1,4 +1,4 @@
-__Equations__is a [mathjs]http://mathjs.org) extension for working with
+__Equations__ is a [mathjs](http://mathjs.org) extension for working with
 n collection of named expressions. Optimized for computation performance, the __Equations__ class
 provides fast methods for derivative(), compile() and eval(). 
 
