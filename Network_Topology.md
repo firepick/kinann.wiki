@@ -66,9 +66,9 @@ Although you can specify the hidden layer neuron function map via the `fmap` opt
 you will rarely need to do so.
 For example, the [Kinann Factory](Factory) class will automatically 
 extend the hidden layer with quadratic hidden layer neurons
-when you create a network with degree 2:
+when you create a network with input polynomials of degree 2:
 
-<code>var knn = factory.createNetwork(examples, {degree:2})</code>
+<code>var knn = factory.createNetwork(examples, {power:2})</code>
 
 ### Output layer
 The output layer is linear and not customizable. 
