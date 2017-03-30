@@ -1,6 +1,7 @@
 __Equations__ is a [mathjs](http://mathjs.org) extension for working with
-n collection of named expressions. Optimized for computation performance, the __Equations__ class
-provides fast methods for derivative(), compile() and eval(). 
+a collection of named expressions. Optimized for computation performance, the __Equations__ class
+computes derivatives quickly and generates Javascript functions to evaluate
+scope objects.
 
 ### Usage
 Create a Javscript __line()__ function that evaluates and updates a scope object:
